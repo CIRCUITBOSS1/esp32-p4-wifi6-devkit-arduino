@@ -57,9 +57,9 @@ The versions installed when the examples were run on hardware (October 2026):
 | arduino-audio-driver | 0.3.1 |
 | arduino-libhelix | 0.9.4 |
 
-GitHub Actions compiles every sketch with exactly these versions. It also tries the newest
-releases (esp32 core 4.0.0, arduino-audio-tools 1.3.0, arduino-audio-driver 0.3.2); those
-were not tested on hardware.
+GitHub Actions compiles every sketch with exactly these versions, and also with the newest
+releases (esp32 core 4.0.0, arduino-audio-tools 1.3.0, arduino-audio-driver 0.3.2). In
+December 2026 everything compiled with those too, but they haven't been tested on hardware.
 
 ## The board
 **Waveshare ESP32-P4-WIFI6-DEV-KIT** (Waveshare SKU 32054, mine is silkscreened Rev1.2).
