@@ -1,6 +1,6 @@
 // 02 - Web server on the P4's own Wi-Fi network (SoftAP)
 // Join "P4-Server" from your phone, then open http://192.168.4.1
-// STATUS: NOT TESTED YET - test and update the README.
+// STATUS: worked on my board.
 
 #include <WiFi.h>
 #include <WebServer.h>
