@@ -1,0 +1,61 @@
+name: Compile sketches
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Tools menu as in the README: ESP32P4 Dev Module, PSRAM on, 16 MB flash, 3 MB app partition
+  FQBN: esp32:esp32:esp32p4:PSRAM=enabled,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB
+
+jobs:
+  compile:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Tested versions (esp32 core 3.3.12)
+            core: "3.3.12"
+            audio_tools: v1.2.6
+            audio_driver: v0.3.1
+            libhelix: v0.9.4
+            experimental: false
+          - name: Newest releases (esp32 core 4.0.0, not hardware-tested)
+            core: "4.0.0"
+            audio_tools: v1.3.0
+            audio_driver: v0.3.2
+            libhelix: v0.9.4
+            experimental: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the esp32 core and the audio libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli config set library.enable_unsafe_install true
+          arduino-cli core update-index
+          arduino-cli core install "esp32:esp32@${{ matrix.core }}"
+          arduino-cli lib install --git-url \
+            "https://github.com/pschatzmann/arduino-audio-tools.git#${{ matrix.audio_tools }}" \
+            "https://github.com/pschatzmann/arduino-audio-driver.git#${{ matrix.audio_driver }}" \
+            "https://github.com/pschatzmann/arduino-libhelix.git#${{ matrix.libhelix }}"
+      - name: Compile every sketch
+        run: |
+          status=0
+          for sketch in 0*/; do
+            echo "::group::${sketch%/}"
+            if ! arduino-cli compile --fqbn "$FQBN" --warnings default "$sketch"; then
+              echo "::error::${sketch%/} did not compile"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
