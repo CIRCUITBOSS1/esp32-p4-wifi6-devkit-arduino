@@ -1,0 +1,52 @@
+name: Report a result
+description: Tell us whether an example worked on your board, or what went wrong
+body:
+  - type: markdown
+    attributes:
+      value: Both "it works" and "it fails" reports help. Please remove Wi-Fi passwords from anything you paste.
+  - type: dropdown
+    id: sketch
+    attributes:
+      label: Which example?
+      options:
+        - 01_WebServer_STA
+        - 02_WebServer_AP
+        - 03_Audio_Tone
+        - 04_Internet_Radio
+        - Something new
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works
+        - Compiles, but does not work on the board
+        - Does not compile
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: esp32 core and library versions
+      placeholder: esp32 3.3.12, audio-tools 1.2.6, audio-driver 0.3.1, libhelix 0.9.4
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board revision and chip revision
+      description: The board revision is printed on the PCB; the chip revision is in the boot log.
+      placeholder: Rev1.2, chip revision v1.0
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Compiler output or serial log
+      render: text
